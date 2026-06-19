@@ -18,21 +18,16 @@ export default function HomePage() {
 
   useEffect(() => {
     document.body.style.display = "block"
-    // document.body.style.background = "linear-gradient(135deg, #1f1f1f 0%, #0a0a0a 100%)"
-
     return () => {
       document.body.style.display = ""
       document.body.style.background = ""
     }
   }, [])
 
-  //checking if the user is already visited and logged in
   useEffect(() => {
     setTimeout(() => {
-      console.log("setTimeout called....!!")
       const haveVisited = sessionStorage.getItem("haveVisited")
 
-      // Check if this is the first visit in this session
       if (!haveVisited && auth.isLoggedIn) {
         sessionStorage.setItem("haveVisited", 'true')
 
@@ -44,7 +39,6 @@ export default function HomePage() {
     }, 1000)
   }, [auth.isLoggedIn, navigate])
 
-  // Function to check if nav item is active
   const isActive = (path) => {
     return location.pathname === path;
   };
@@ -53,9 +47,7 @@ export default function HomePage() {
     <div className="home-container">
       <Navbar />
 
-      {/* Main split content */}
       <div className="home-content">
-        {/* Left: Text */}
         <div className="home-text">
           <h1 className="home-title">Track your expenses</h1>
           <p className="home-subtitle">
@@ -68,27 +60,22 @@ export default function HomePage() {
 
           <ul className="home-features">
             <li>
-              <span className="checkmark">✔</span>
-              Track income, expenses, and savings all in one place
+              <span className="checkmark">✔</span> Track income, expenses, and savings all in one place
             </li>
             <li>
-              <span className="checkmark">✔</span>
-              Visualize trends with intuitive charts
+              <span className="checkmark">✔</span> Visualize trends with intuitive charts
             </li>
             <li>
-              <span className="checkmark">✔</span>
-              Set and achieve your financial goals
+              <span className="checkmark">✔</span> Set and achieve your financial goals
             </li>
           </ul>
         </div>
 
-        {/* Right: Phone mockup */}
         <div className="home-mockup">
           <img src={phoneMockup} alt="BALANCEO app mockup" />
         </div>
       </div>
 
-      {/* Why Choose Balanceo? */}
       <div>
         <div className="reason">
           <h2>Why choose BALANCEO?</h2>
@@ -96,7 +83,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Describing features with images */}
       <div>
         <div className="home-body">
           <div className="left-body">
@@ -105,8 +91,7 @@ export default function HomePage() {
             <img src={expenseTable} alt="expense table" />
           </div>
           <div className="right-body">
-            {/* This div will show the img of pie chart for the expenses */}
-            <h3>Spending Snapshots</h3>
+            \            <h3>Spending Snapshots</h3>
             <p>Visualize your spending patterns with our interactive pie chart.</p>
             <img src={expenseChart} alt="Pie-chart" />
           </div>
@@ -120,7 +105,6 @@ export default function HomePage() {
             <img src={incomeTable} alt="income table" />
           </div>
           <div className="right-body">
-            {/* This div will show the img of pie chart for the expenses */}
             <h3>Where Money Comes From</h3>
             <p>Understand the sources of your income.</p>
             <img src={incomeChart} alt="Pie-chart" />
@@ -129,84 +113,7 @@ export default function HomePage() {
         </div>
       </div>
 
-          <Footer />
-
-      {/* <footer className={"home-footer"}>
-        <div className={"footerInfo"}>
-
-          {auth.isLoggedIn ? (
-            <div className="snapshot">
-              <h4>YOUR SNAPSHOT <hr /></h4>
-
-              <li>
-                <h1>Total Income: <span style={{ color: '#00c49f' }}>+ {total_income}</span></h1>
-              </li>
-
-              <li>
-                <h1>Total Expense:<span style={{ color: '#ff4d4d' }}>- {total_expense}</span></h1>
-              </li>
-
-              <li>
-                <h1>Total Balance:<span style={{ color: '#3464ff' }}>{total_balance}</span></h1>
-              </li>
-            </div>
-          ) : (
-            <div className="snapshot">
-              <h4>GET STARTED</h4>
-              <hr />
-              <p style={{ color: '#8a8a9a', marginBottom: '1rem', lineHeight: '1.6' }}>
-                Track your income and expenses in one place. Free forever.
-              </p>
-              <Link to="/login" className="home-getstarted">
-                Create Free Account
-              </Link>
-            </div>
-          )}
-
-          <div className={"navigations"}>
-            <h4>QUICK LINKS <hr /></h4>
-
-            <li onClick={() => navigate("/", { replace: true })}>
-              <span>Home</span>
-            </li>
-
-            <li onClick={() => navigate("/dashboardPage", { replace: true })}>
-              <span>Dashboard</span>
-            </li>
-
-            <li onClick={() => navigate("/incomePage", { replace: true })}>
-              <span>Incomes</span>
-            </li>
-
-            <li onClick={() => navigate("/expensePage", { replace: true })}>
-              <span>Expenses</span>
-            </li>
-            <li onClick={() => navigate("/userProfile", { replace: true })}>
-              <span>Account</span>
-            </li>
-          </div>
-
-          <div className="contact">
-            <h4>BALANCEO <hr /></h4>
-
-            <h5> Finances, Simplified</h5>
-            <p> <a href="mailto:support.balanceo@gmail.com">balanceo.services@gmail.com</a> </p>
-            <p>Chhattissgarh, India</p>
-          </div>
-
-        </div>
-
-        <div className="footer-content">
-          <p className="footer-word">BALANCEO</p>
-          <hr />
-          <p className="pp-footer-inner" style={{margin: '1rem auto'}}>
-            <span className="pp-footer-logo"> Balanceo </span>
-            <span className="pp-footer-tagline"> Track every rupee · Finances, Simplified. </span>
-            <span className="pp-footer-copy"> &copy; 2026 BALANCEO. All rights reserved. </span>
-          </p>
-        </div>
-      </footer> */}
-
+      <Footer />
     </div>
   );
 }

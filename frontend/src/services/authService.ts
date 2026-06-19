@@ -206,3 +206,21 @@ export async function deleteIncome(income_id: string) {
         console.error("Error", error)
     }
 }
+
+//GOOGLE SIGN IN 
+//--------------------------------------------------------------------------------------------------------
+export const googleSignIn = async (credential: string) => {
+    console.log('google credential: ', credential)
+    
+    const response = await fetch(`${apiURL}/auth/google`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential })
+    })
+
+    const data = await response.json();
+    if (!response.ok) {
+        throw new Error(data.message || 'Google sign-in failed');
+    }
+    return data;
+}

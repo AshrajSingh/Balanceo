@@ -13,7 +13,6 @@ export default function Footer() {
 
     return (
         <>
-            {/* Footer */}
             <footer className={"footer"}>
                 <div className={"footerInfo"}>
 
@@ -48,7 +47,6 @@ export default function Footer() {
 
                     <div className={"navigations"}>
                         <h4>QUICK LINKS <hr /></h4>
-                        {/* <hr /> */}
                         <li onClick={() => navigate("/", { replace: true })}>
                             <span>Home</span>
                         </li>

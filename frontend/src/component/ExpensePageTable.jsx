@@ -13,8 +13,6 @@ export function ExpensePageTable() {
     const [isGroupedView, setIsGroupedView] = useRecoilState(isGroupedViewState);
 
     async function deleteItems(row) {
-        console.log("expense_id in jsx: ", row._id)
-
         try {
             const deletedExpense = await deleteExpenses(row._id)
             console.log("deletedIncome from IncomeTable.jsx: ", deletedExpense)
@@ -27,38 +25,29 @@ export function ExpensePageTable() {
                 })
                 toast.success("Expense deleted successfully.")
             }
-
-
         } catch (error) {
             toast.error("Failed to delete expense.")
-            console.error("Failed to delete expense: ", error)
         }
     }
 
     function handleConfirmDelete(row) {
-        console.log("Confirm delete action")
-        console.log("Selected row for deletion: ", row._id)
         setConfirmOpen(false);
         if (!row) return;
         const deleted = deleteItems(row);
         if (!deleted) {
-            console.error("deletion Failed")
             toast.error("failed to delete expense")
             return
         }
     }
 
     function handleCancelDelete() {
-        console.log("Cancel delete action")
         setConfirmOpen(false);
     }
 
     if (isGroupedView) {
-        //showing grouped data
         return (
             <div className="incomeTable">
                 <button className="view-toggle-btn" onClick={() => setIsGroupedView(!isGroupedView)}>Organize</button>
-
                 <table>
                     <thead className="tableHead">
                         <tr>
@@ -102,7 +91,6 @@ export function ExpensePageTable() {
                     {console.log("data in income table body: ", data)}
                 </thead>
                 <tbody>
-                    {/* showing added data of the table */}
                     {
                         data.length === 0 ? (
                             <tr>
@@ -112,15 +100,11 @@ export function ExpensePageTable() {
                             </tr>
                         ) : data.map((row, index) => (
                             <tr key={row.expense_id || index}>
-                                <td>{row.category}
-                                    {console.log("row data: ", row)}
-                                </td>
+                                <td> {row.category} </td>
 
-                                <td>{row.expense}</td>
+                                <td> {row.expense} </td>
 
-                                <td>
-                                    {row.expenseAmount}
-                                </td>
+                                <td> {row.expenseAmount} </td>
 
                                 <td className="incomeDate">{new Date(row.date).toLocaleDateString('en-GB', {
                                     day: 'numeric',

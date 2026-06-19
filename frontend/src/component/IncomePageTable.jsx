@@ -5,41 +5,37 @@ import '../styleSheets/incomePageTable.css'
 import { useState } from "react"
 import { deleteIncome } from "../services/authService"
 import toast from "react-hot-toast"
-     
+
 export function IncomePageTable() {
     const [data, setData] = useRecoilState(incomeAtom)
-    const [confirmOpen, setConfirmOpen] = useState(false)
     const groupedIncomeData = useRecoilValue(groupedIncomeState);
     const [isGroupedView, setIsGroupedView] = useRecoilState(isGroupedViewState);
+    const [confirmOpen, setConfirmOpen] = useState(false)
 
     async function deleteItems(row) {
-
         try {
             const deletedIncome = await deleteIncome(row._id)
 
             if (deletedIncome) {
                 setData(prev => {
                     const updateData = prev.filter((items) => items._id !== row._id)
-                     console.log("before:", prev.length, "after:", updateData.length)
                     localStorage.setItem("incomes", JSON.stringify(updateData))
                     return updateData
                 })
                 toast.success("Income deleted successfully.")
             }
-
-
         } catch (error) {
             toast.error("Failed to delete income.")
-            console.error("Failed to delete income: ", error)
         }
     }
 
     function handleConfirmDelete(row) {
 
         if (!row) return;
+
         const deleted = deleteItems(row);
+
         if (!deleted) {
-            console.error("deletion Failed")
             toast.error("failed to delete expense")
             return
         }
@@ -51,7 +47,6 @@ export function IncomePageTable() {
     }
 
     if (isGroupedView) {
-        //showing grouped data
         return (
             <div className="incomeTable">
                 <button className="view-toggle-btn" onClick={() => setIsGroupedView(!isGroupedView)}>Organize</button>
@@ -98,7 +93,6 @@ export function IncomePageTable() {
                     </tr>
                 </thead>
                 <tbody>
-                    {/* showing added data of the table */}
                     {
                         data.length === 0 ? (
                             <tr>
@@ -124,14 +118,9 @@ export function IncomePageTable() {
                                 })}</td>
 
                                 <td style={{ border: 'none' }}>
-                                    <ConfirmBox
-                                        open={confirmOpen}
-                                        message={"Are you sure you want to delete this income?"}
-                                        onConfirm={() => handleConfirmDelete(row)}
-                                        onCancel={handleCancelDelete}
+                                    <ConfirmBox open={confirmOpen} message={"Are you sure you want to delete this income?"} onConfirm={() => handleConfirmDelete(row)} onCancel={handleCancelDelete}
                                     />
                                 </td>
-
                             </tr>
                         ))
                     }

@@ -13,7 +13,6 @@ export default function Navbar() {
         setMenuOpen(false);
     };
 
-    // Function to check if nav item is active
     const isActive = (path: string) => {
         return location.pathname === path;
     };
@@ -38,17 +37,12 @@ export default function Navbar() {
                     <span className={`nav-item ${isActive('/userProfile') ? "nav-active" : ""}`} onClick={() => navigate('/userProfile')}>Account</span>
                 </nav>
 
-                {/* MOBILE MENU ICON */}
                 <div className="mobile-menu-icon">
-                    <button
-                        className="menu-toggle"
-                        onClick={() => setMenuOpen(!menuOpen)}
-                    >
+                    <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
                         {menuOpen ? <HiX /> : <HiMenuAlt3 />}
                     </button>
                 </div>
 
-                {/* MOBILE DROPDOWN */}
                 <div className={`mobile-dropdown ${menuOpen ? "active" : ""}`}>
                     <Link to="/" onClick={closeMenu}>Home</Link>
                     <Link to="/dashboardPage" onClick={closeMenu}>Dashboard</Link>

@@ -21,21 +21,17 @@ import userIcon from '../images/user-icon.png'
 import Footer from "./Footer.jsx";
 import Navbar from "./Navbar.tsx";
 
-
-// display this page when user is succesfully signed in/loggend in 
 export default function Dashboard() {
     const [openSignOut, setOpenSignOut] = useState(false)
     const [auth, setAuth] = useRecoilState(authAtom)
-    // const refreshData = useRefreshData()
-    console.log("isLoggedIn in Dashboard.jsx: ", auth.isLoggedIn)
 
-    const total_income = useTotalIncome().toLocaleString('en-IN', {style: 'currency', currency: 'INR' })
-    const total_expense = useTotalExpense().toLocaleString('en-IN', {style: 'currency', currency: 'INR' })
-    const total_balance = useTotalBalance().toLocaleString('en-IN', {style: 'currency', currency: 'INR' })
+    const total_income = useTotalIncome().toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
+    const total_expense = useTotalExpense().toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
+    const total_balance = useTotalBalance().toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
 
     const navigate = useNavigate()
 
-    if(!auth.isLoggedIn) return null
+    if (!auth.isLoggedIn) return null
 
     useEffect(() => {
         document.body.style.display = "block"
@@ -49,8 +45,6 @@ export default function Dashboard() {
         }
     }, [])
 
-
-    // Function to check if nav item is active
     const isActive = (path) => {
         return location.pathname === path;
     };
@@ -62,21 +56,21 @@ export default function Dashboard() {
                 <div className="pp-stat-pill pp-stat-income">
                     <div className="pp-stat-bar pp-stat-bar-teal" />
                     <div className="pp-stat-content">
-                        <span className="pp-stat-label" style={{fontSize: '0.85rem'}}>TOTAL INCOME</span>
+                        <span className="pp-stat-label" style={{ fontSize: '0.85rem' }}>TOTAL INCOME</span>
                         <span className="pp-stat-value pp-teal">+{total_income}</span>
                     </div>
                 </div>
                 <div className="pp-stat-pill pp-stat-expense">
                     <div className="pp-stat-bar pp-stat-bar-red" />
                     <div className="pp-stat-content">
-                        <span className="pp-stat-label" style={{fontSize: '0.85rem'}}>TOTAL EXPENSE</span>
+                        <span className="pp-stat-label" style={{ fontSize: '0.85rem' }}>TOTAL EXPENSE</span>
                         <span className="pp-stat-value pp-red">-{total_expense}</span>
                     </div>
                 </div>
                 <div className="pp-stat-pill pp-stat-balance">
                     <div className="pp-stat-bar pp-stat-bar-blue" />
                     <div className="pp-stat-content">
-                        <span className="pp-stat-label" style={{fontSize: '0.85rem'}}>NET BALANCE</span>
+                        <span className="pp-stat-label" style={{ fontSize: '0.85rem' }}>NET BALANCE</span>
                         <span className="pp-stat-value pp-blue">{total_balance}</span>
                     </div>
                 </div>
@@ -85,7 +79,7 @@ export default function Dashboard() {
             <IncomeGraph />
 
             <Footer />
-            
+
         </div>
     </div>
 }

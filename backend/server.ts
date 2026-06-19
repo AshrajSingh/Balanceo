@@ -2,6 +2,7 @@ import cors from 'cors'
 import express from 'express'
 import logInRoutes from './routes/logInLogic'
 import signInRoutes from './routes/signInLogic'
+import googleSignInRoute from './routes/googleSignIn'
 import expensesRoutes from './routes/expenses'
 import incomeRoutes from './routes/incomes'
 import mongoose from 'mongoose'
@@ -24,6 +25,7 @@ app.get('/health', (req, res) => {
 
 app.use('/api', logInRoutes)
 app.use('/api', signInRoutes)
+app.use('/api', googleSignInRoute)
 app.use('/api', expensesRoutes)
 app.use('/api', incomeRoutes)
 

@@ -8,7 +8,6 @@ type RouteProps = {
   allowWhenLoggedIn?: boolean;
 };
 
-//if user is logged in navigate to dashboard
 export function PublicRoute({ children, allowWhenLoggedIn = false }: RouteProps) {
   const auth = useRecoilValue(authAtom)
 
@@ -27,20 +26,14 @@ export function PublicRoute({ children, allowWhenLoggedIn = false }: RouteProps)
       </div>
     );
   }
-
-  // If allowWhenLoggedIn is true (for HomePage), don't redirect
   if (allowWhenLoggedIn) {
     return children;
   }
-
-  // For other public routes (like login), redirect to dashboard if logged in
   return auth.isLoggedIn ? <Navigate to={"/dashboardPage"} replace /> : children
 }
 
-//if user is not logged in navigate to login
 export default function PrivateRoute({ children }:RouteProps) {
   const auth = useRecoilValue(authAtom)
-  console.log("isChecked from private Route: ", auth)
 
   if (!auth.isChecked) {
     return (
@@ -58,6 +51,5 @@ export default function PrivateRoute({ children }:RouteProps) {
       </div>
     );
   }
-
   return auth.isLoggedIn ? children : <Navigate to={"/login"} replace />
 }
