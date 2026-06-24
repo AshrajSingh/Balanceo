@@ -19,8 +19,8 @@ const IconMoon = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor
 const FEATURES = [
   { icon: <IconChart />, title: "Track Everything", desc: "Monitor income, expenses, and savings in real-time." },
   { icon: <IconChart />, title: "Insightful Reports", desc: "Beautiful charts and reports to understand your money." },
-  { icon: <IconShield />, title: "Budget & Goals", desc: "Set monthly budgets and achieve your savings goals." },
-  { icon: <IconGroup />, title: "Group Management", desc: "Split bills, manage groups, and stay on the same page." },
+  // { icon: <IconShield />, title: "Budget & Goals", desc: "Set monthly budgets and achieve your savings goals." },
+  // { icon: <IconGroup />, title: "Group Management", desc: "Split bills, manage groups, and stay on the same page." },
   { icon: <IconShield />, title: "Secure & Private", desc: "Your data is encrypted and always protected." },
   { icon: <IconSync />, title: "Access Anywhere", desc: "Use BALANCEO on web, mobile, and tablets." },
 ];
@@ -157,17 +157,6 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
-
-            <div className="hp-social-proof">
-              <div className="hp-avatars">
-                {["A", "R", "S", "M", "K"].map((l, i) => (
-                  <div key={i} className="hp-avatar" style={{ zIndex: 5 - i }}>{l}</div>
-                ))}
-              </div>
-              <span className="hp-proof-text">Trusted by 10,000+ users worldwide</span>
-              <span className="hp-stars">{[...Array(5)].map((_, i) => <IconStar key={i} />)}</span>
-              <span className="hp-rating">4.9/5</span>
-            </div>
           </div>
 
           {/* Right: dashboard + phone mockup */}
@@ -212,84 +201,7 @@ export default function HomePage() {
           </div>
 
           <div className="hp-showcase-right">
-            {/* mini dashboard */}
-            <div className="hp-mini-dash">
-              <div className="hp-mini-dash-header">
-                <span className="hp-chart-label">Dashboard Overview</span>
-                <span className="hp-period-pill">This Month ∨</span>
-              </div>
-
-              <div className="hp-mini-stats">
-                {[
-                  { label: "Total Income", val: "₹72,24,933", pos: true },
-                  { label: "Total Expense", val: "₹4,53,793", pos: false },
-                  { label: "Total Balance", val: "₹2,71,136", pos: true },
-                ].map(s => (
-                  <div key={s.label} className="hp-mini-stat">
-                    <p className="hp-ds-label">{s.label}</p>
-                    <p className={`hp-mini-val ${s.pos ? "hp-teal" : "hp-red"}`}>{s.val}</p>
-                    <p className="hp-ds-change hp-teal">+12.5% from last month</p>
-                  </div>
-                ))}
-              </div>
-
-              {/* line chart simulation */}
-              <div className="hp-line-chart-wrap">
-                <p className="hp-chart-label" style={{ marginBottom: "0.75rem" }}>Income vs Expense Trend</p>
-                <div className="hp-line-legend">
-                  <span className="hp-ll-dot" style={{ background: "#00c49f" }} /><span>Income</span>
-                  <span className="hp-ll-dot" style={{ background: "#a855f7", marginLeft: "1rem" }} /><span>Expense</span>
-                </div>
-                <div className="hp-line-chart">
-                  <svg viewBox="0 0 520 120" preserveAspectRatio="none" className="hp-line-svg">
-                    <defs>
-                      <linearGradient id="incG" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#00c49f" stopOpacity="0.3" />
-                        <stop offset="100%" stopColor="#00c49f" stopOpacity="0" />
-                      </linearGradient>
-                      <linearGradient id="expG" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#a855f7" stopOpacity="0.3" />
-                        <stop offset="100%" stopColor="#a855f7" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    {/* Y grid */}
-                    {[20, 40, 60, 80, 100].map(y => (
-                      <line key={y} x1="0" y1={y} x2="520" y2={y} stroke="#1e1e22" strokeWidth="1" />
-                    ))}
-                    {/* income area */}
-                    <path d="M0 90 C60 85 100 70 150 60 S240 30 290 35 S380 20 430 15 S490 10 520 8 L520 120 L0 120Z" fill="url(#incG)" />
-                    <path d="M0 90 C60 85 100 70 150 60 S240 30 290 35 S380 20 430 15 S490 10 520 8" fill="none" stroke="#00c49f" strokeWidth="2.5" strokeLinecap="round" />
-                    {/* expense area */}
-                    <path d="M0 100 C50 98 100 95 150 90 S240 82 290 80 S380 75 430 70 S490 65 520 62 L520 120 L0 120Z" fill="url(#expG)" />
-                    <path d="M0 100 C50 98 100 95 150 90 S240 82 290 80 S380 75 430 70 S490 65 520 62" fill="none" stroke="#a855f7" strokeWidth="2.5" strokeLinecap="round" />
-                  </svg>
-                  <div className="hp-line-dates">
-                    {["1 Jul", "5 Jul", "10 Jul", "15 Jul", "20 Jul", "25 Jul", "30 Jul"].map(d => (
-                      <span key={d}>{d}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* top categories */}
-              <div className="hp-top-cats">
-                <div className="hp-top-cats-header">
-                  <span className="hp-chart-label">Top Categories</span>
-                  <span className="hp-period-pill">This Month ∨</span>
-                </div>
-                {CATEGORIES.map(c => (
-                  <div key={c.name} className="hp-cat-row">
-                    <div className="hp-cat-dot" style={{ background: c.color }} />
-                    <span className="hp-cat-name">{c.name}</span>
-                    <div className="hp-cat-bar-wrap">
-                      <div className="hp-cat-bar" style={{ width: `${c.pct}%`, background: c.color }} />
-                    </div>
-                    <span className="hp-cat-amt">{c.amount}</span>
-                    <span className="hp-cat-pct">{c.pct}%</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <img src={dashboardMockUp} alt="dashboardMockUp" />
           </div>
 
         </div>
@@ -302,8 +214,8 @@ export default function HomePage() {
           {HOW_IT_WORKS.map((s, i) => (
             <div key={s.num} className="hp-how-step">
               <div className="hp-how-num">{s.num}</div>
-              {i < HOW_IT_WORKS.length - 1 && <div className="hp-how-arrow">→</div>}
-              <div className="hp-how-icon"><IconGroup /></div>
+              {/* {i < HOW_IT_WORKS.length - 1 && <span className="hp-how-arrow">→</span>} */}
+              <div className="hp-how-icon"><IconGroup /></div><span className="hp-how-arrow">→</span>
               <h3 className="hp-how-title">{s.title}</h3>
               <p className="hp-how-desc">{s.desc}</p>
             </div>
@@ -311,41 +223,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── STATS ───────────────────────────────────────────── */}
-      <section id="stats" className="hp-section hp-stats">
-        {STATS.map(s => (
-          <div key={s.label} className="hp-stat-card">
-            <p className="hp-stat-value">{s.value}</p>
-            <p className="hp-stat-label">{s.label}</p>
-          </div>
-        ))}
-      </section>
-
-      {/* ── TESTIMONIALS ────────────────────────────────────── */}
-      <section id="testimonials" className="hp-section hp-testimonials">
-        <h2 className="hp-section-heading">Loved by <span className="hp-teal">Users</span></h2>
-        <div className="hp-testimonials-grid">
-          {TESTIMONIALS.map(t => (
-            <div key={t.name} className="hp-testimonial-card">
-              <span className="hp-quote-mark">"</span>
-              <p className="hp-testimonial-text">{t.quote}</p>
-              <div className="hp-testimonial-author">
-                <div className="hp-testimonial-avatar">{t.name[0]}</div>
-                <div>
-                  <p className="hp-testimonial-name">{t.name}</p>
-                  <p className="hp-testimonial-role">{t.role}</p>
-                </div>
-                <div className="hp-testimonial-stars">
-                  {[...Array(t.stars)].map((_, i) => <IconStar key={i} />)}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="hp-dots">
-          <span className="hp-dot hp-dot-active" /><span className="hp-dot" /><span className="hp-dot" />
-        </div>
-      </section>
 
       {/* ── CTA BANNER ──────────────────────────────────────── */}
       <section className="hp-cta-banner">
@@ -367,16 +244,16 @@ export default function HomePage() {
           <div className="hp-footer-brand">
             <span className="hp-logo">BALANCEO<sup>®</sup></span>
             <p className="hp-footer-brand-desc">Smart finance for a better tomorrow.</p>
-            <div className="hp-footer-socials">
+            {/* <div className="hp-footer-socials">
               {["𝕏", "in", "▣", "⌥"].map((s, i) => (
                 <button key={i} className="hp-social-btn">{s}</button>
               ))}
-            </div>
+            </div> */}
           </div>
 
           {[
-            { heading: "Product", links: ["Features", "How It Works", "Pricing", "Changelog"] },
-            { heading: "Company", links: ["About Us", "Blog", "Careers", "Contact"] },
+            { heading: "Product", links: ["Features", "How It Works", "Changelog"] },
+            { heading: "Company", links: ["About Us", "Blog", "Contact"] },
             { heading: "Support", links: ["Help Center", "Privacy Policy", "Terms of Use", "Refund Policy"] },
           ].map(col => (
             <div key={col.heading} className="hp-footer-col">
