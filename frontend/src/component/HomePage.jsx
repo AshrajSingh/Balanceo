@@ -25,37 +25,10 @@ const FEATURES = [
   { icon: <IconSync />, title: "Access Anywhere", desc: "Use BALANCEO on web, mobile, and tablets." },
 ];
 
-const TESTIMONIALS = [
-  { quote: "BALANCEO has completely changed the way I manage my money. The insights are insane!", name: "Alice Johnson", role: "Product Designer", stars: 5 },
-  { quote: "Finally, an expense tracker that is simple, beautiful and actually helpful. Love the UI!", name: "Rohan Verma", role: "Software Engineer", stars: 5 },
-  { quote: "The group expense feature is a lifesaver for trips and shared apartments.", name: "Sneha Patel", role: "Student", stars: 5 },
-];
-
-const STATS = [
-  { value: "10,000+", label: "Active Users" },
-  { value: "₹50Cr+", label: "Transactions Tracked" },
-  { value: "99.9%", label: "Uptime & Reliability" },
-  { value: "4.9/5", label: "User Rating" },
-];
-
 const HOW_IT_WORKS = [
   { num: 1, title: "Sign Up", desc: "Create your free account in seconds." },
   { num: 2, title: "Add Transactions", desc: "Add your income and expenses in just a few clicks." },
   { num: 3, title: "Grow & Save", desc: "Analyze, plan, and achieve your financial goals." },
-];
-
-const CATEGORIES = [
-  { name: "Salary", amount: "₹20,000", pct: 50, color: "#00c49f" },
-  { name: "Freelance", amount: "₹10,000", pct: 25, color: "#a855f7" },
-  { name: "Investments", amount: "₹5,000", pct: 12, color: "#f5c842" },
-  { name: "Others", amount: "₹5,000", pct: 13, color: "#3464ff" },
-];
-
-const RECENT_TXN = [
-  { name: "Salary", date: "26 Jul at 09:05 AM", amount: "+₹20,000", pos: true },
-  { name: "Apple Arcade", date: "26 Jul at 06:00 PM", amount: "-₹399", pos: false },
-  { name: "Food & Dining", date: "26 Jul at 01:20 PM", amount: "-₹1,250", pos: false },
-  { name: "Freelance Project", date: "25 Jul at 08:35 AM", amount: "+₹10,000", pos: true },
 ];
 
 export default function HomePage() {
@@ -64,28 +37,15 @@ export default function HomePage() {
   const [activeNav, setActiveNav] = useState("Home");
 
   useEffect(() => {
-    document.body.style.background = "#05070b";
+    // document.body.style.background = "#05070b";
+    document.body.style.backgroundImage = "url('../images/background.png')";
     return () => { document.body.style.background = ""; };
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ["home", "features", "how-it-works", "stats", "testimonials"];
-      for (const id of sections) {
-        const el = document.getElementById(id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 80 && rect.bottom > 80) {
-            setActiveNav(id === "home" ? "Home" : id === "features" ? "Features" : id === "how-it-works" ? "How It Works" : "");
-          }
-        }
-      }
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
-  const navItems = ["Home", "Features", "How It Works", "Pricing", "About", "Blog"];
+  const isActive = (path) => {
+    return location.pathname === path;
+  };
 
   return (
     <div className="hp-root">
@@ -96,16 +56,19 @@ export default function HomePage() {
           <span className="hp-logo" onClick={() => navigate("/")}>BALANCEO<sup>®</sup></span>
 
           <nav className="hp-nav-links">
-            {navItems.map(item => (
-              <a
-                key={item}
-                className={`hp-nav-item ${activeNav === item ? "hp-nav-active" : ""}`}
-                href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
-                onClick={() => setActiveNav(item)}
-              >
-                {item}
-              </a>
-            ))}
+            {["Home", "Features", "How It Works", "About"].map((item) => {
+              const path = item === "Home" ? "/" : `/${item.toLowerCase()}Page`
+              return (
+                <span
+                  key={item}
+                  className={`hp-nav-item ${isActive(path) ? "hp-nav-active" : ""}`}
+                  onClick={() => navigate(path)}
+                >
+                  {item}
+                </span>
+              )
+            })}
+            {/* <span className={`nav-item ${isActive('/userProfile') ? "nav-active" : ""}`} onClick={() => navigate('/userProfile')}>Account</span> */}
           </nav>
 
           <div className="hp-nav-right">

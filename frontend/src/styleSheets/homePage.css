@@ -3,7 +3,7 @@
 /* ── Variables ────────────────────────────────────────────── */
 :root {
   --bg: #05070b;
-  --bg2: #0a0d14;
+  --bg2: #0a0d149e;
   --card: #0f1420;
   --card2: #131822;
   --border: #1e2433;
@@ -32,7 +32,10 @@
 }
 
 .hp-root {
-  background: var(--bg);
+  background: url('../images/background.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--white);
   font-family: var(--ff);
   min-height: 100vh;
