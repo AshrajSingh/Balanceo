@@ -12,7 +12,6 @@ import HomePage from './component/HomePage.jsx'
 import IncomePage from './component/IncomePage.jsx'
 import ExpensePage from './component/ExpensePage.jsx'
 import ProfilePage from './component/ProfilePage'
-import AboutPage from './component/AboutPage'
 
 function App() {
   const setAuth = useSetRecoilState(authAtom)
@@ -56,11 +55,6 @@ function App() {
             </PrivateRoute>
           } />
 
-          <Route path='/aboutPage' element={
-            <PrivateRoute>
-              <AboutPage />
-            </PrivateRoute>
-          } />
           <Route path='/incomePage' element={
             <PrivateRoute>
               <IncomePage />

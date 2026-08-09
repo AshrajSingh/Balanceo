@@ -71,7 +71,7 @@ export default function LoginPage() {
     }
     catch (error) {
       setIsLoading(false)
-      toast.error('Login Failed' + (error.message ? `: ${error.message}` : ''));
+      toast.error(error.message);
     }
     finally {
       setIsLoading(false)

@@ -34,6 +34,8 @@ if (!mongoUrl) {
   process.exit(1);
 }
 
+console.log('mongo URL: ', mongoUrl);
+
 mongoose.connect(mongoUrl)
   .then(() => console.log("✅ MongoDB Connected"))
   .catch(err => console.error(err));
